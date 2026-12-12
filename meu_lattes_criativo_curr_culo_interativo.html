@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Lattes Criativo — Currículo Pessoal & Acadêmico</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Ícones Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Google Fonts: Moderna (Inter), Acadêmica (Merriweather) e Criativa (Space Grotesk) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: 'var(--accent-color, #4f46e5)',
+                        'accent-light': 'var(--accent-light, #eef2ff)',
+                        'accent-dark': 'var(--accent-dark, #3730a3)',
+                    },
+                    fontFamily: {
+                        modern: ['Inter', 'sans-serif'],
+                        academic: ['Merriweather', 'serif'],
+                        creative: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --accent-color: #4f46e5;
+            --accent-light: #eef2ff;
+            --accent-dark: #3730a3;
+        }
+
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Estilos de Tipografia Dinâmica */
+        .theme-font-modern { font-family: 'Inter', sans-serif; }
+        .theme-font-academic { font-family: 'Merriweather', serif; }
+        .theme-font-creative { font-family: 'Space Grotesk', sans-serif; }
+
+        /* Barra de rolagem suave e discreta */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Regras de Impressão / Exportação PDF */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .main-container {
+                max-width: 100% !important;
+                width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .section-card {
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+                margin-bottom: 1rem !important;
+            }
+            .section-content {
+                display: block !important; /* Garante que seções recolhidas apareçam na impressão */
+            }
+            .banner-container {
+                height: 180px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 theme-font-modern min-h-screen pb-16">
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 no-print pointer-events-none"></div>
+
+    <!-- Barra Superior de Controle (Toolbar) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Logo / Título da Ferramenta -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-accent text-white flex items-center justify-center shadow-sm transition-colors">
+                    <i class="ph-bold ph-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Meu Lattes Criativo</h1>
+                    <p class="text-[11px] text-slate-500 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                        Salvo automaticamente no navegador
+                    </p>
+                </div>
+            </div>
+
+            <!-- Alternador de Modo (Edição vs Visualização) -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <button id="btn-mode-edit" onclick="setMode('edit')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm">
+                    <i class="ph-bold ph-pencil-simple"></i>
+                    <span>Modo Edição</span>
+                </button>
+                <button id="btn-mode-view" onclick="setMode('view')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    <i class="ph-bold ph-eye"></i>
+                    <span>Visualizar</span>
+                </button>
+            </div>
+
+            <!-- Menu de Ações: Tema, Backup e Exportar -->
+            <div class="flex items-center gap-2">
+                <!-- Botão Personalizar Aparência -->
+                <button onclick="toggleThemeDrawer()" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-all" title="Personalizar Cores e Fontes">
+                    <i class="ph-bold ph-palette text-accent text-base"></i>
+                    <span class="hidden md:inline">Aparência</span>
+                </button>
+
+                <!-- Dropdown Backup JSON -->
+                <div class="relative group">
+                    <button class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-all" title="Backup e Dados">
+                        <i class="ph-bold ph-database text-slate-600 text-base"></i>
+                        <span class="hidden md:inline">Dados</span>
+                        <i class="ph-bold ph-caret-down text-xs"></i>
+                    </button>
+                    <div class="absolute right-0 mt-1 w-56 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 hidden group-hover:block z-50">
+                        <button onclick="exportJSON()" class="w-full px-4 py-2 text-left text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                            <i class="ph-bold ph-download-simple text-accent"></i> Exportar Backup (.json)
+                        </button>
+                        <label class="w-full px-4 py-2 text-left text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
+                            <i class="ph-bold ph-upload-simple text-emerald-600"></i> Importar Backup (.json)
+                            <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)">
+                        </label>
+                        <div class="border-t border-slate-100 my-1"></div>
+                        <button onclick="openConfirmModal('restaurar')" class="w-full px-4 py-2 text-left text-xs sm:text-sm text-amber-600 hover:bg-amber-50 flex items-center gap-2">
+                            <i class="ph-bold ph-arrow-counter-clockwise"></i> Restaurar Exemplo
+                        </button>
+                        <button onclick="openConfirmModal('limpar')" class="w-full px-4 py-2 text-left text-xs sm:text-sm text-rose-600 hover:bg-rose-50 flex items-center gap-2">
+                            <i class="ph-bold ph-trash"></i> Limpar Tudo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botão Baixar / Imprimir -->
+                <div class="relative group">
+                    <button onclick="printResume()" class="px-3 py-2 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition-all">
+                        <i class="ph-bold ph-printer text-base"></i>
+                        <span>Baixar / PDF</span>
+                    </button>
+                    <div class="absolute right-0 mt-1 w-60 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 hidden group-hover:block z-50">
+                        <button onclick="printResume()" class="w-full px-4 py-2.5 text-left text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium">
+                            <i class="ph-bold ph-file-pdf text-rose-600 text-base"></i> Salvar como PDF / Imprimir
+                        </button>
+                        <button onclick="exportStandaloneHTML()" class="w-full px-4 py-2.5 text-left text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2 font-medium">
+                            <i class="ph-bold ph-file-html text-accent text-base"></i> Baixar Página Offline (.html)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel Retrátil de Personalização Visual (Aparência) -->
+        <div id="theme-drawer" class="hidden border-t border-slate-200 bg-slate-50/95 px-4 py-4">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Seletor de Cor de Destaque -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Cor de Destaque (Tema)</label>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="setAccentColor('#4f46e5', '#eef2ff', '#3730a3')" class="w-8 h-8 rounded-full bg-[#4f46e5] ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Índigo"></button>
+                        <button onclick="setAccentColor('#0284c7', '#e0f2fe', '#0369a1')" class="w-8 h-8 rounded-full bg-[#0284c7] ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Azul Oceano"></button>
+                        <button onclick="setAccentColor('#059669', '#d1fae5', '#047857')" class="w-8 h-8 rounded-full bg-[#059669] ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Esmeralda"></button>
+                        <button onclick="setAccentColor('#e11d48', '#ffe4e6', '#be123c')" class="w-8 h-8 rounded-full bg-[#e11d48] ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Carmesim"></button>
+                        <button onclick="setAccentColor('#7c3aed', '#ede9fe', '#5b21b6')" class="w-8 h-8 rounded-full bg-[#7c3aed] ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Violeta"></button>
+                        <button onclick="setAccentColor('#d97706', '#fef3c7', '#b45309')" class="w-8 h-8 rounded-full bg-[#d97706] ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Âmbar"></button>
+                        <button onclick="setAccentColor('#1e293b', '#f1f5f9', '#0f172a')" class="w-8 h-8 rounded-full bg-[#1e293b] ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Grafite Sobrio"></button>
+                        <div class="flex items-center gap-1.5 ml-1">
+                            <input type="color" id="custom-color-picker" onchange="setCustomColor(this.value)" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent" title="Cor Personalizada">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seletor de Tipografia -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Tipografia do Currículo</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setFont('modern')" id="font-btn-modern" class="px-3 py-2 rounded-xl border text-xs font-medium bg-white border-accent text-accent font-modern">
+                            Moderna
+                        </button>
+                        <button onclick="setFont('academic')" id="font-btn-academic" class="px-3 py-2 rounded-xl border text-xs font-medium bg-white border-slate-200 text-slate-700 font-academic">
+                            Acadêmica
+                        </button>
+                        <button onclick="setFont('creative')" id="font-btn-creative" class="px-3 py-2 rounded-xl border text-xs font-medium bg-white border-slate-200 text-slate-700 font-creative">
+                            Criativa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gradientes Pré-definidos para o Banner -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Banner Rápido (Gradientes)</label>
+                    <div class="flex items-center gap-2">
+                        <button onclick="setBannerPreset('linear-gradient(135deg, #4f46e5 0%, #9333ea 100%)')" class="h-8 flex-1 rounded-lg shadow-inner hover:opacity-90" style="background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);" title="Roxo Índigo"></button>
+                        <button onclick="setBannerPreset('linear-gradient(135deg, #0284c7 0%, #10b981 100%)')" class="h-8 flex-1 rounded-lg shadow-inner hover:opacity-90" style="background: linear-gradient(135deg, #0284c7 0%, #10b981 100%);" title="Aurora"></button>
+                        <button onclick="setBannerPreset('linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%)')" class="h-8 flex-1 rounded-lg shadow-inner hover:opacity-90" style="background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);" title="Pôr do Sol"></button>
+                        <button onclick="setBannerPreset('linear-gradient(135deg, #0f172a 0%, #334155 100%)')" class="h-8 flex-1 rounded-lg shadow-inner hover:opacity-90" style="background: linear-gradient(135deg, #0f172a 0%, #334155 100%);" title="Noite Acadêmica"></button>
+                        <button onclick="openBannerModal()" class="px-2.5 h-8 rounded-lg bg-white border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-1">
+                            <i class="ph-bold ph-image"></i> Foto
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container Principal do Currículo -->
+    <main class="max-w-5xl mx-auto px-4 pt-6 main-container">
+        
+        <!-- Cartão de Cabeçalho (Banner, Avatar, Identificação & Resumo) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6 section-card">
+            
+            <!-- Banner de Capa -->
+            <div id="profile-banner" class="banner-container relative h-44 sm:h-56 w-full bg-cover bg-center transition-all" style="background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);">
+                <button onclick="openBannerModal()" class="edit-only no-print absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white backdrop-blur-sm px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all">
+                    <i class="ph-bold ph-camera"></i> Alterar Capa
+                </button>
+            </div>
+
+            <!-- Informações Principais do Perfil -->
+            <div class="px-6 sm:px-8 pb-8 relative">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 sm:-mt-16 mb-5">
+                    
+                    <!-- Avatar / Foto de Perfil -->
+                    <div class="relative inline-block group">
+                        <img id="profile-avatar" src="https://placehold.co/200x200/4f46e5/ffffff?text=Foto" alt="Foto de Perfil" onerror="this.src='https://placehold.co/200x200/4f46e5/ffffff?text=Perfil'" class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl object-cover border-4 border-white shadow-md bg-white">
+                        <button onclick="openAvatarModal()" class="edit-only no-print absolute bottom-2 right-2 w-8 h-8 rounded-xl bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center shadow-md transition-all" title="Alterar Foto de Perfil">
+                            <i class="ph-bold ph-camera text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Botão Editar Perfil & Selo Estilo Lattes -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-accent-light text-accent border border-accent/20">
+                            <i class="ph-fill ph-identification-card"></i>
+                            <span id="profile-lattes-id">Currículo Pessoal & Acadêmico</span>
+                        </span>
+                        <button onclick="openProfileModal()" class="edit-only no-print px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors">
+                            <i class="ph-bold ph-pencil-simple"></i> Editar Perfil e Resumo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nome, Subtítulo e Links -->
+                <div>
+                    <h2 id="profile-name" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Seu Nome Completo</h2>
+                    <p id="profile-subtitle" class="text-sm sm:text-base font-medium text-accent mt-1">Estudante, Pesquisador(a) Independente & Criador(a) de Projetos</p>
+                    
+                    <!-- Meta-informações e Links -->
+                    <div id="profile-links" class="flex flex-wrap items-center gap-y-2 gap-x-4 mt-3 text-xs sm:text-sm text-slate-600">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <!-- Resumo / Biografia Estilo Lattes -->
+                <div class="mt-6 pt-5 border-t border-slate-100">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                        <i class="ph-bold ph-text-align-left text-accent"></i> Resumo & Apresentação
+                    </h3>
+                    <p id="profile-bio" class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">
+                        Escreva aqui uma apresentação pessoal ou acadêmica sobre seus interesses, áreas de estudo, habilidades e objetivos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Navegação Rápida das Seções (Índice Estilo Lattes) -->
+        <nav class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 mb-6 flex items-center gap-1.5 overflow-x-auto no-print">
+            <a href="#sec-formacao" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-accent hover:bg-accent-light whitespace-nowrap transition-colors flex items-center gap-1.5">
+                <i class="ph-bold ph-student"></i> Formação & Cursos
+            </a>
+            <a href="#sec-projetos" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-accent hover:bg-accent-light whitespace-nowrap transition-colors flex items-center gap-1.5">
+                <i class="ph-bold ph-flask"></i> Projetos & Pesquisas
+            </a>
+            <a href="#sec-producoes" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-accent hover:bg-accent-light whitespace-nowrap transition-colors flex items-center gap-1.5">
+                <i class="ph-bold ph-presentation-chart"></i> Apresentações & Produções
+            </a>
+            <a href="#sec-premios" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-accent hover:bg-accent-light whitespace-nowrap transition-colors flex items-center gap-1.5">
+                <i class="ph-bold ph-trophy"></i> Prêmios & Conquistas
+            </a>
+            <a href="#sec-galeria" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-accent hover:bg-accent-light whitespace-nowrap transition-colors flex items-center gap-1.5">
+                <i class="ph-bold ph-images"></i> Galeria Visual
+            </a>
+        </nav>
+
+        <!-- Container das Seções Estruturadas -->
+        <div class="space-y-6">
+
+            <!-- 1. Formação Acadêmica / Cursos -->
+            <section id="sec-formacao" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden section-card">
+                <div class="px-6 py-4 bg-slate-50/70 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <button onclick="toggleSection('formacao')" class="flex items-center gap-2.5 text-left group">
+                        <div class="w-8 h-8 rounded-lg bg-accent-light text-accent flex items-center justify-center">
+                            <i class="ph-bold ph-student text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base sm:text-lg group-hover:text-accent transition-colors">Formação Acadêmica & Cursos</h3>
+                            <p class="text-xs text-slate-500 hidden sm:block">Graduação, ensino médio, cursos livres, idiomas e workshops</p>
+                        </div>
+                        <i id="chevron-formacao" class="ph-bold ph-caret-up text-slate-400 ml-1 transition-transform no-print"></i>
+                    </button>
+                    <button onclick="openItemModal('formacao')" class="edit-only no-print px-3 py-1.5 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition-all">
+                        <i class="ph-bold ph-plus"></i> Adicionar
+                    </button>
+                </div>
+                <div id="content-formacao" class="section-content p-6">
+                    <div id="list-formacao" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <!-- 2. Projetos & Pesquisas -->
+            <section id="sec-projetos" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden section-card">
+                <div class="px-6 py-4 bg-slate-50/70 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <button onclick="toggleSection('projetos')" class="flex items-center gap-2.5 text-left group">
+                        <div class="w-8 h-8 rounded-lg bg-accent-light text-accent flex items-center justify-center">
+                            <i class="ph-bold ph-flask text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base sm:text-lg group-hover:text-accent transition-colors">Projetos & Pesquisas</h3>
+                            <p class="text-xs text-slate-500 hidden sm:block">Projetos pessoais, escolares, iniciação científica ou criativos</p>
+                        </div>
+                        <i id="chevron-projetos" class="ph-bold ph-caret-up text-slate-400 ml-1 transition-transform no-print"></i>
+                    </button>
+                    <button onclick="openItemModal('projetos')" class="edit-only no-print px-3 py-1.5 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition-all">
+                        <i class="ph-bold ph-plus"></i> Adicionar
+                    </button>
+                </div>
+                <div id="content-projetos" class="section-content p-6">
+                    <div id="list-projetos" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <!-- 3. Produções & Apresentações -->
+            <section id="sec-producoes" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden section-card">
+                <div class="px-6 py-4 bg-slate-50/70 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <button onclick="toggleSection('producoes')" class="flex items-center gap-2.5 text-left group">
+                        <div class="w-8 h-8 rounded-lg bg-accent-light text-accent flex items-center justify-center">
+                            <i class="ph-bold ph-presentation-chart text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base sm:text-lg group-hover:text-accent transition-colors">Produções & Apresentações de Trabalho</h3>
+                            <p class="text-xs text-slate-500 hidden sm:block">Apresentações orais, pôsteres, palestras, artigos e feiras de ciências</p>
+                        </div>
+                        <i id="chevron-producoes" class="ph-bold ph-caret-up text-slate-400 ml-1 transition-transform no-print"></i>
+                    </button>
+                    <button onclick="openItemModal('producoes')" class="edit-only no-print px-3 py-1.5 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition-all">
+                        <i class="ph-bold ph-plus"></i> Adicionar
+                    </button>
+                </div>
+                <div id="content-producoes" class="section-content p-6">
+                    <div id="list-producoes" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <!-- 4. Prêmios, Títulos & Conquistas -->
+            <section id="sec-premios" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden section-card">
+                <div class="px-6 py-4 bg-slate-50/70 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <button onclick="toggleSection('premios')" class="flex items-center gap-2.5 text-left group">
+                        <div class="w-8 h-8 rounded-lg bg-accent-light text-accent flex items-center justify-center">
+                            <i class="ph-bold ph-trophy text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base sm:text-lg group-hover:text-accent transition-colors">Prêmios, Títulos & Conquistas</h3>
+                            <p class="text-xs text-slate-500 hidden sm:block">Medalhas, olimpíadas, menções honrosas e destaques</p>
+                        </div>
+                        <i id="chevron-premios" class="ph-bold ph-caret-up text-slate-400 ml-1 transition-transform no-print"></i>
+                    </button>
+                    <button onclick="openItemModal('premios')" class="edit-only no-print px-3 py-1.5 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition-all">
+                        <i class="ph-bold ph-plus"></i> Adicionar
+                    </button>
+                </div>
+                <div id="content-premios" class="section-content p-6">
+                    <div id="list-premios" class="space-y-3"></div>
+                </div>
+            </section>
+
+            <!-- 5. Galeria / Portfólio Visual -->
+            <section id="sec-galeria" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden section-card">
+                <div class="px-6 py-4 bg-slate-50/70 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <button onclick="toggleSection('galeria')" class="flex items-center gap-2.5 text-left group">
+                        <div class="w-8 h-8 rounded-lg bg-accent-light text-accent flex items-center justify-center">
+                            <i class="ph-bold ph-images text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base sm:text-lg group-hover:text-accent transition-colors">Galeria & Portfólio Visual</h3>
+                            <p class="text-xs text-slate-500 hidden sm:block">Certificados, fotos de apresentações, protótipos e registros</p>
+                        </div>
+                        <i id="chevron-galeria" class="ph-bold ph-caret-up text-slate-400 ml-1 transition-transform no-print"></i>
+                    </button>
+                    <button onclick="openItemModal('galeria')" class="edit-only no-print px-3 py-1.5 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition-all">
+                        <i class="ph-bold ph-plus"></i> Adicionar Foto
+                    </button>
+                </div>
+                <div id="content-galeria" class="section-content p-6">
+                    <div id="list-galeria" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Rodapé discreto -->
+        <footer class="mt-10 text-center text-xs text-slate-400 pb-6">
+            <p>Currículo Interativo Pessoal • Organizado no formato estruturado Lattes • <span id="footer-date"></span></p>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAIS DE EDIÇÃO                                                      -->
+    <!-- ===================================================================== -->
+
+    <!-- Modal Base Overlay -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+        
+        <!-- 1. Modal Editar Perfil -->
+        <div id="modal-profile" class="bg-white rounded-2xl shadow-xl max-w-xl w-full max-h-[90vh] overflow-y-auto hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+                <h3 class="font-bold text-slate-900 text-lg">Editar Identificação & Resumo</h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <form id="form-profile" onsubmit="saveProfile(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Nome Completo *</label>
+                    <input type="text" id="inp-prof-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-accent focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Título / Subtítulo Personalizado</label>
+                    <input type="text" id="inp-prof-subtitle" placeholder="Ex: Estudante de Engenharia • Pesquisador(a) • Designer" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-accent focus:outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Selo / ID Personalizado</label>
+                        <input type="text" id="inp-prof-lattesid" placeholder="Ex: Currículo Pessoal • ID 2026" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-accent focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Localização (Cidade/UF)</label>
+                        <input type="text" id="inp-prof-location" placeholder="Ex: São Paulo, SP" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-accent focus:outline-none text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-1">E-mail de Contato</label>
+                        <input type="email" id="inp-prof-email" placeholder="seuemail@exemplo.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-accent focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Site / Portfólio / LinkedIn / GitHub</label>
+                        <input type="text" id="inp-prof-website" placeholder="https://github.com/seuperfil" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-accent focus:outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Resumo / Biografia</label>
+                    <textarea id="inp-prof-bio" rows="5" placeholder="Conte sua trajetória, interesses acadêmicos, habilidades e projetos..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-accent focus:outline-none text-sm"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeAllModals()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-accent hover:bg-accent-dark text-white text-sm font-semibold">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 2. Modal Banner de Capa -->
+        <div id="modal-banner" class="bg-white rounded-2xl shadow-xl max-w-md w-full hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900 text-lg">Personalizar Banner de Capa</h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Enviar Imagem do Computador</label>
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'banner')" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-accent-light file:text-accent hover:file:bg-accent/20 cursor-pointer">
+                </div>
+                <div class="relative flex py-1 items-center">
+                    <div class="grow border-t border-slate-200"></div>
+                    <span class="shrink mx-3 text-xs text-slate-400 uppercase">ou cole um link</span>
+                    <div class="grow border-t border-slate-200"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">URL da Imagem de Capa</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="inp-banner-url" placeholder="https://exemplo.com/capa.jpg" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-accent focus:outline-none">
+                        <button onclick="saveBannerUrl()" class="px-4 py-2 rounded-xl bg-accent text-white text-xs font-semibold">Aplicar</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Ou escolha um Gradiente</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="setBannerPreset('linear-gradient(135deg, #4f46e5 0%, #9333ea 100%)'); closeAllModals();" class="h-10 rounded-xl" style="background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);"></button>
+                        <button onclick="setBannerPreset('linear-gradient(135deg, #0284c7 0%, #10b981 100%)'); closeAllModals();" class="h-10 rounded-xl" style="background: linear-gradient(135deg, #0284c7 0%, #10b981 100%);"></button>
+                        <button onclick="setBannerPreset('linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%)'); closeAllModals();" class="h-10 rounded-xl" style="background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);"></button>
+                        <button onclick="setBannerPreset('linear-gradient(135deg, #0f172a 0%, #334155 100%)'); closeAllModals();" class="h-10 rounded-xl" style="background: linear-gradient(135deg, #0f172a 0%, #334155 100%);"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Modal Foto de Perfil (Avatar) -->
+        <div id="modal-avatar" class="bg-white rounded-2xl shadow-xl max-w-md w-full hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900 text-lg">Alterar Foto de Perfil</h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Escolher Arquivo do Dispositivo</label>
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'avatar')" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-accent-light file:text-accent hover:file:bg-accent/20 cursor-pointer">
+                </div>
+                <div class="relative flex py-1 items-center">
+                    <div class="grow border-t border-slate-200"></div>
+                    <span class="shrink mx-3 text-xs text-slate-400 uppercase">ou cole um link</span>
+                    <div class="grow border-t border-slate-200"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">URL da Imagem</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="inp-avatar-url" placeholder="https://exemplo.com/minha-foto.jpg" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-accent focus:outline-none">
+                        <button onclick="saveAvatarUrl()" class="px-4 py-2 rounded-xl bg-accent text-white text-xs font-semibold">Aplicar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Modal Dinâmico para Adicionar/Editar Itens das Seções -->
+        <div id="modal-item" class="bg-white rounded-2xl shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+                <h3 id="modal-item-title" class="font-bold text-slate-900 text-lg">Adicionar Item</h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <form id="form-item" onsubmit="saveItem(event)" class="p-6 space-y-4">
+                <input type="hidden" id="item-section">
+                <input type="hidden" id="item-id">
+                
+                <!-- Campos dinâmicos renderizados aqui -->
+                <div id="dynamic-item-fields" class="space-y-4"></div>
+
+                <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+                    <button type="button" onclick="closeAllModals()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-accent hover:bg-accent-dark text-white text-sm font-semibold">Salvar Item</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 5. Modal de Confirmação (Limpar / Restaurar / Excluir) -->
+        <div id="modal-confirm" class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 hidden text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                <i class="ph-bold ph-warning text-2xl"></i>
+            </div>
+            <h3 id="confirm-title" class="font-bold text-slate-900 text-lg mb-1">Tem certeza?</h3>
+            <p id="confirm-desc" class="text-xs sm:text-sm text-slate-600 mb-5">Essa ação não poderá ser desfeita.</p>
+            <div class="flex gap-2 justify-center">
+                <button onclick="closeAllModals()" class="flex-1 px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">Cancelar</button>
+                <button id="confirm-action-btn" class="flex-1 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Confirmar</button>
+            </div>
+        </div>
+
+        <!-- 6. Modal Lightbox para Visualizar Imagem da Galeria -->
+        <div id="modal-lightbox" class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden hidden">
+            <div class="relative bg-slate-900 flex items-center justify-center max-h-[75vh]">
+                <img id="lightbox-img" src="" alt="Visualização" class="max-h-[75vh] w-auto object-contain">
+                <button onclick="closeAllModals()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-black flex items-center justify-center">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="p-4 bg-white flex items-center justify-between gap-4">
+                <div>
+                    <h4 id="lightbox-title" class="font-bold text-slate-900 text-sm sm:text-base"></h4>
+                    <p id="lightbox-desc" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DA APLICAÇÃO (JAVASCRIPT)                                      -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'meu_lattes_criativo_v1';
+
+        // Dados de exemplo pré-carregados na primeira visita
+        const DEFAULT_DATA = {
+            theme: {
+                accent: '#4f46e5',
+                accentLight: '#eef2ff',
+                accentDark: '#3730a3',
+                font: 'modern',
+                bannerType: 'gradient',
+                bannerValue: 'linear-gradient(135deg, #4f46e5 0%, #9333ea 100%)'
+            },
+            profile: {
+                name: 'Alexia Santos Oliveira',
+                subtitle: 'Estudante de Biotecnologia • Pesquisadora de Iniciação Científica & Entusiasta de Design',
+                lattesId: 'Currículo Interativo • ID 2026',
+                location: 'São Paulo, SP',
+                email: 'alexia.pesquisa@exemplo.com.br',
+                website: 'https://github.com',
+                avatar: 'https://placehold.co/300x300/4f46e5/ffffff?text=AS',
+                bio: 'Apaixonada por ciência, tecnologia e comunicação visual. Este é o meu espaço pessoal para registrar cursos, feiras de ciências, apresentações de trabalho, projetos criativos e certificados conquistados ao longo da minha jornada acadêmica e pessoal.'
+            },
+            formacao: [
+                {
+                    id: 'f1',
+                    nivel: 'Graduação',
+                    curso: 'Bacharelado em Biotecnologia',
+                    instituicao: 'Universidade Federal de São Paulo (UNIFESP)',
+                    inicio: '2024',
+                    fim: 'Atual',
+                    status: 'Em andamento',
+                    descricao: 'Foco em biologia molecular, bioinformática e divulgação científica.'
+                },
+                {
+                    id: 'f2',
+                    nivel: 'Curso Livre / Extensão',
+                    curso: 'Comunicação Científica e Apresentação de Projetos',
+                    instituicao: 'Instituto de Estudos Avançados',
+                    inicio: '2025',
+                    fim: '2025',
+                    status: 'Concluído (40h)',
+                    descricao: 'Técnicas de oratória, estruturação de pôsteres acadêmicos e storytelling para ciência.'
+                }
+            ],
+            projetos: [
+                {
+                    id: 'p1',
+                    titulo: 'BioPlástico Sustentável a partir de Resíduos Agrícolas',
+                    periodo: '2025 - Atual',
+                    papel: 'Pesquisadora Principal',
+                    tags: 'Sustentabilidade, Química Verde, Iniciação Científica',
+                    descricao: 'Desenvolvimento de biofilmes biodegradáveis utilizando amido extraído de cascas de frutas, avaliando resistência mecânica e tempo de decomposição no solo.',
+                    link: 'https://exemplo.com/projeto-bioplastico'
+                },
+                {
+                    id: 'p2',
+                    titulo: 'Guia Ilustrado de Flora Urbana',
+                    periodo: '2024',
+                    papel: 'Criadora & Ilustradora',
+                    tags: 'Botânica, Design Editorial, Educação',
+                    descricao: 'Catalogação fotográfica e ilustração digital de 35 espécies de árvores nativas encontradas em praças públicas da cidade.',
+                    link: ''
+                }
+            ],
+            producoes: [
+                {
+                    id: 'pr1',
+                    tipo: 'Apresentação Oral',
+                    titulo: 'Análise preliminar de biofilmes biodegradáveis em ambiente controlado',
+                    evento: 'XXIII Congresso de Iniciação Científica e Mostra de Trabalhos',
+                    ano: '2025',
+                    link: '',
+                    imagem: 'https://placehold.co/600x340/eef2ff/4f46e5?text=Apresenta%C3%A7%C3%A3o+no+Congresso'
+                },
+                {
+                    id: 'pr2',
+                    tipo: 'Pôster / Banner',
+                    titulo: 'Mapeamento colaborativo da arborização urbana com estudantes do ensino médio',
+                    evento: 'Feira Brasileira de Ciências e Engenharia (FEBRACE)',
+                    ano: '2024',
+                    link: '',
+                    imagem: ''
+                }
+            ],
+            premios: [
+                {
+                    id: 'pm1',
+                    titulo: '1º Lugar — Categoria Ciências Biológicas e da Saúde',
+                    instituicao: 'Mostra Regional de Ciência e Tecnologia',
+                    ano: '2025',
+                    descricao: 'Premiação pelo projeto de pesquisa com bioplásticos sustentáveis.'
+                },
+                {
+                    id: 'pm2',
+                    titulo: 'Medalha de Prata — Olimpíada Brasileira de Biologia (OBB)',
+                    instituicao: 'Instituto Butantan',
+                    ano: '2023',
+                    descricao: 'Destaque nacional na segunda fase da competição.'
+                }
+            ],
+            galeria: [
+                {
+                    id: 'g1',
+                    titulo: 'Apresentação no Congresso 2025',
+                    legenda: 'Momento da defesa oral do projeto de pesquisa para a banca avaliadora.',
+                    imagem: 'https://placehold.co/600x400/4f46e5/ffffff?text=Foto+da+Apresenta%C3%A7%C3%A3o'
+                },
+                {
+                    id: 'g2',
+                    titulo: 'Certificado de Honra ao Mérito',
+                    legenda: 'Certificado recebido pela participação na Mostra Científica.',
+                    imagem: 'https://placehold.co/600x400/059669/ffffff?text=Certificado+Oficial'
+                },
+                {
+                    id: 'g3',
+                    titulo: 'Amostras em Laboratório',
+                    legenda: 'Testes de flexibilidade e transparência das amostras desenvolvidas.',
+                    imagem: 'https://placehold.co/600x400/0284c7/ffffff?text=Experimento+em+Lab'
+                }
+            ]
+        };
+
+        let appData = {};
+        let currentMode = 'edit'; // 'edit' ou 'view'
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            applyTheme();
+            renderAll();
+            document.getElementById('footer-date').textContent = new Date().getFullYear();
+        });
+
+        // Carregar dados do localStorage ou iniciar com exemplo
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    appData = JSON.parse(saved);
+                    // Garantir compatibilidade caso falte alguma chave
+                    appData = { ...DEFAULT_DATA, ...appData };
+                } catch (e) {
+                    console.error('Erro ao ler localStorage:', e);
+                    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                }
+            } else {
+                appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                saveData(false);
+            }
+        }
+
+        // Salvar dados no localStorage
+        function saveData(showNotification = true) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                if (showNotification) {
+                    showToast('Alterações salvas automaticamente!', 'success');
+                }
+            } catch (e) {
+                showToast('Aviso: Limite de armazenamento local atingido. Use links externos para imagens grandes.', 'error');
+            }
+        }
+
+        // Alternar Modo Edição / Visualização
+        function setMode(mode) {
+            currentMode = mode;
+            const btnEdit = document.getElementById('btn-mode-edit');
+            const btnView = document.getElementById('btn-mode-view');
+            const editElements = document.querySelectorAll('.edit-only');
+
+            if (mode === 'edit') {
+                btnEdit.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm';
+                btnView.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+                editElements.forEach(el => el.classList.remove('hidden'));
+            } else {
+                btnView.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm';
+                btnEdit.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+                editElements.forEach(el => el.classList.add('hidden'));
+                document.getElementById('theme-drawer').classList.add('hidden');
+            }
+        }
+
+        // =====================================================================
+        // PERSONALIZAÇÃO VISUAL (TEMA, FONTE, BANNER)
+        // =====================================================================
+        function toggleThemeDrawer() {
+            const drawer = document.getElementById('theme-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function setAccentColor(color, light, dark) {
+            appData.theme.accent = color;
+            appData.theme.accentLight = light;
+            appData.theme.accentDark = dark;
+            applyTheme();
+            saveData();
+        }
+
+        function setCustomColor(hex) {
+            // Gera versões clara e escura simples a partir do hex
+            appData.theme.accent = hex;
+            appData.theme.accentLight = hex + '18'; // 10% opacidade
+            appData.theme.accentDark = hex;
+            applyTheme();
+            saveData();
+        }
+
+        function setFont(fontKey) {
+            appData.theme.font = fontKey;
+            applyTheme();
+            saveData();
+        }
+
+        function setBannerPreset(gradientCss) {
+            appData.theme.bannerType = 'gradient';
+            appData.theme.bannerValue = gradientCss;
+            applyTheme();
+            saveData();
+        }
+
+        function applyTheme() {
+            const root = document.documentElement;
+            root.style.setProperty('--accent-color', appData.theme.accent);
+            root.style.setProperty('--accent-light', appData.theme.accentLight);
+            root.style.setProperty('--accent-dark', appData.theme.accentDark);
+
+            // Fonte
+            document.body.classList.remove('theme-font-modern', 'theme-font-academic', 'theme-font-creative');
+            document.body.classList.add(`theme-font-${appData.theme.font}`);
+
+            ['modern', 'academic', 'creative'].forEach(f => {
+                const btn = document.getElementById(`font-btn-${f}`);
+                if (btn) {
+                    if (f === appData.theme.font) {
+                        btn.classList.add('border-accent', 'text-accent', 'bg-accent-light/30');
+                        btn.classList.remove('border-slate-200', 'text-slate-700');
+                    } else {
+                        btn.classList.remove('border-accent', 'text-accent', 'bg-accent-light/30');
+                        btn.classList.add('border-slate-200', 'text-slate-700');
+                    }
+                }
+            });
+
+            // Banner
+            const bannerEl = document.getElementById('profile-banner');
+            if (appData.theme.bannerType === 'image') {
+                bannerEl.style.background = `url('${appData.theme.bannerValue}') center/cover no-repeat`;
+            } else {
+                bannerEl.style.background = appData.theme.bannerValue;
+            }
+        }
+
+        // =====================================================================
+        // RENDERIZAÇÃO DO CURRÍCULO
+        // =====================================================================
+        function renderAll() {
+            renderProfile();
+            renderFormacao();
+            renderProjetos();
+            renderProducoes();
+            renderPremios();
+            renderGaleria();
+            setMode(currentMode); // Reaplica visibilidade dos botões de edição
+        }
+
+        function renderProfile() {
+            const p = appData.profile;
+            document.getElementById('profile-name').textContent = p.name || 'Seu Nome';
+            document.getElementById('profile-subtitle').textContent = p.subtitle || '';
+            document.getElementById('profile-lattes-id').textContent = p.lattesId || 'Currículo Pessoal';
+            document.getElementById('profile-bio').textContent = p.bio || 'Nenhuma descrição adicionada.';
+            document.getElementById('profile-avatar').src = p.avatar || 'https://placehold.co/300x300/4f46e5/ffffff?text=Perfil';
+
+            const linksContainer = document.getElementById('profile-links');
+            let linksHTML = '';
+            if (p.location) {
+                linksHTML += `<span class="flex items-center gap-1"><i class="ph-bold ph-map-pin text-accent"></i> ${escapeHTML(p.location)}</span>`;
+            }
+            if (p.email) {
+                linksHTML += `<a href="mailto:${escapeHTML(p.email)}" class="flex items-center gap-1 hover:text-accent transition-colors"><i class="ph-bold ph-envelope-simple text-accent"></i> ${escapeHTML(p.email)}</a>`;
+            }
+            if (p.website) {
+                const cleanUrl = p.website.replace(/^https?:\/\//, '');
+                linksHTML += `<a href="${escapeHTML(p.website)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:text-accent transition-colors"><i class="ph-bold ph-link text-accent"></i> ${escapeHTML(cleanUrl)}</a>`;
+            }
+            linksContainer.innerHTML = linksHTML;
+        }
+
+        function renderFormacao() {
+            const container = document.getElementById('list-formacao');
+            if (!appData.formacao || appData.formacao.length === 0) {
+                container.innerHTML = emptyStateHTML('Nenhuma formação ou curso cadastrado ainda.');
+                return;
+            }
+            container.innerHTML = appData.formacao.map(item => `
+                <div class="group relative pl-4 border-l-2 border-accent/40 hover:border-accent transition-colors py-1">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide bg-accent-light text-accent">${escapeHTML(item.nivel)}</span>
+                                <span class="text-xs font-semibold text-slate-500">${escapeHTML(item.inicio)} — ${escapeHTML(item.fim)}</span>
+                                ${item.status ? `<span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHTML(item.status)}</span>` : ''}
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base mt-1">${escapeHTML(item.curso)}</h4>
+                            <p class="text-sm font-medium text-slate-700">${escapeHTML(item.instituicao)}</p>
+                            ${item.descricao ? `<p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${escapeHTML(item.descricao)}</p>` : ''}
+                        </div>
+                        ${itemActionsHTML('formacao', item.id)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProjetos() {
+            const container = document.getElementById('list-projetos');
+            if (!appData.projetos || appData.projetos.length === 0) {
+                container.innerHTML = emptyStateHTML('Nenhum projeto ou pesquisa registrado ainda.');
+                return;
+            }
+            container.innerHTML = appData.projetos.map(item => {
+                const tagsArray = item.tags ? item.tags.split(',').map(t => t.trim()).filter(Boolean) : [];
+                return `
+                <div class="group p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:border-accent/40 transition-all">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold text-accent bg-accent-light px-2.5 py-0.5 rounded-md">${escapeHTML(item.periodo)}</span>
+                                ${item.papel ? `<span class="text-xs font-medium text-slate-500">• ${escapeHTML(item.papel)}</span>` : ''}
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base">${escapeHTML(item.titulo)}</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHTML(item.descricao)}</p>
+                            
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${tagsArray.map(tag => `<span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-medium text-slate-600">#${escapeHTML(tag)}</span>`).join('')}
+                                </div>
+                                ${item.link ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline"><i class="ph-bold ph-arrow-square-out"></i> Ver Projeto</a>` : ''}
+                            </div>
+                        </div>
+                        ${itemActionsHTML('projetos', item.id)}
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function renderProducoes() {
+            const container = document.getElementById('list-producoes');
+            if (!appData.producoes || appData.producoes.length === 0) {
+                container.innerHTML = emptyStateHTML('Nenhuma apresentação de trabalho ou produção registrada ainda.');
+                return;
+            }
+            container.innerHTML = appData.producoes.map(item => `
+                <div class="group p-4 rounded-xl border border-slate-200 hover:border-accent/40 transition-all flex flex-col sm:flex-row gap-4 justify-between">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-accent text-white">${escapeHTML(item.tipo)}</span>
+                            <span class="text-xs font-bold text-slate-500">${escapeHTML(item.ano)}</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base pt-0.5">${escapeHTML(item.titulo)}</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 flex items-center gap-1.5">
+                            <i class="ph-bold ph-map-pin-line text-accent"></i>
+                            <span>${escapeHTML(item.evento)}</span>
+                        </p>
+                        ${item.link ? `
+                            <div class="pt-1.5">
+                                <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline">
+                                    <i class="ph-bold ph-link"></i> Acessar Material / Certificado
+                                </a>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="flex items-start gap-3">
+                        ${item.imagem ? `
+                            <img src="${escapeHTML(item.imagem)}" alt="${escapeHTML(item.titulo)}" onerror="this.style.display='none'" onclick="openLightbox('${escapeAttr(item.imagem)}', '${escapeAttr(item.titulo)}', '${escapeAttr(item.evento)}')" class="w-24 h-16 sm:w-32 sm:h-20 object-cover rounded-lg border border-slate-200 cursor-pointer hover:opacity-90 transition-opacity shrink-0">
+                        ` : ''}
+                        ${itemActionsHTML('producoes', item.id)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPremios() {
+            const container = document.getElementById('list-premios');
+            if (!appData.premios || appData.premios.length === 0) {
+                container.innerHTML = emptyStateHTML('Nenhum prêmio ou conquista adicionado ainda.');
+                return;
+            }
+            container.innerHTML = appData.premios.map(item => `
+                <div class="group flex items-start justify-between gap-3 p-3.5 rounded-xl bg-amber-50/40 border border-amber-200/70 hover:border-amber-400 transition-all">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="ph-fill ph-medal text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHTML(item.titulo)}</h4>
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">${escapeHTML(item.ano)}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-medium text-slate-700">${escapeHTML(item.instituicao)}</p>
+                            ${item.descricao ? `<p class="text-xs text-slate-600 mt-1">${escapeHTML(item.descricao)}</p>` : ''}
+                        </div>
+                    </div>
+                    ${itemActionsHTML('premios', item.id)}
+                </div>
+            `).join('');
+        }
+
+        function renderGaleria() {
+            const container = document.getElementById('list-galeria');
+            if (!appData.galeria || appData.galeria.length === 0) {
+                container.className = 'block';
+                container.innerHTML = emptyStateHTML('Nenhuma imagem na galeria ainda. Adicione fotos de apresentações ou certificados!');
+                return;
+            }
+            container.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4';
+            container.innerHTML = appData.galeria.map(item => `
+                <div class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col shadow-xs hover:shadow-md transition-all">
+                    <div class="relative aspect-video bg-slate-200 overflow-hidden cursor-pointer" onclick="openLightbox('${escapeAttr(item.imagem)}', '${escapeAttr(item.titulo)}', '${escapeAttr(item.legenda)}')">
+                        <img src="${escapeHTML(item.imagem)}" alt="${escapeHTML(item.titulo)}" onerror="this.src='https://placehold.co/600x400/e2e8f0/64748b?text=Imagem+Indispon%C3%ADvel'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 bg-black/70 text-white text-xs px-2.5 py-1 rounded-lg transition-opacity flex items-center gap-1">
+                                <i class="ph-bold ph-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm line-clamp-1">${escapeHTML(item.titulo)}</h4>
+                            ${item.legenda ? `<p class="text-xs text-slate-600 mt-1 line-clamp-2">${escapeHTML(item.legenda)}</p>` : ''}
+                        </div>
+                        <div class="edit-only no-print mt-3 pt-2 border-t border-slate-200/70 flex justify-end gap-1">
+                            <button onclick="openItemModal('galeria', '${item.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-accent hover:bg-accent-light transition-colors" title="Editar">
+                                <i class="ph-bold ph-pencil-simple text-sm"></i>
+                            </button>
+                            <button onclick="deleteItem('galeria', '${item.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Excluir">
+                                <i class="ph-bold ph-trash text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function itemActionsHTML(section, id) {
+            return `
+                <div class="edit-only no-print flex items-center gap-1 shrink-0">
+                    <button onclick="openItemModal('${section}', '${id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-accent hover:bg-accent-light transition-colors" title="Editar item">
+                        <i class="ph-bold ph-pencil-simple text-base"></i>
+                    </button>
+                    <button onclick="deleteItem('${section}', '${id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Excluir item">
+                        <i class="ph-bold ph-trash text-base"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function emptyStateHTML(text) {
+            return `
+                <div class="text-center py-6 px-4 rounded-xl border border-dashed border-slate-200 text-slate-400 text-xs sm:text-sm">
+                    ${text}
+                </div>
+            `;
+        }
+
+        // Recolher / Expandir Seções Estilo Lattes
+        function toggleSection(sectionKey) {
+            const content = document.getElementById(`content-${sectionKey}`);
+            const chevron = document.getElementById(`chevron-${sectionKey}`);
+            content.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        // =====================================================================
+        // MODAIS E FORMULÁRIOS
+        // =====================================================================
+        function openModal(modalId) {
+            closeAllModals();
+            const backdrop = document.getElementById('modal-backdrop');
+            const modal = document.getElementById(modalId);
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+            modal.classList.remove('hidden');
+        }
+
+        function closeAllModals() {
+            const backdrop = document.getElementById('modal-backdrop');
+            backdrop.classList.add('hidden');
+            backdrop.classList.remove('flex');
+            ['modal-profile', 'modal-banner', 'modal-avatar', 'modal-item', 'modal-confirm', 'modal-lightbox'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        // Fechar modal clicando fora
+        document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-backdrop') closeAllModals();
+        });
+
+        // 1. Perfil
+        function openProfileModal() {
+            const p = appData.profile;
+            document.getElementById('inp-prof-name').value = p.name || '';
+            document.getElementById('inp-prof-subtitle').value = p.subtitle || '';
+            document.getElementById('inp-prof-lattesid').value = p.lattesId || '';
+            document.getElementById('inp-prof-location').value = p.location || '';
+            document.getElementById('inp-prof-email').value = p.email || '';
+            document.getElementById('inp-prof-website').value = p.website || '';
+            document.getElementById('inp-prof-bio').value = p.bio || '';
+            openModal('modal-profile');
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            appData.profile.name = document.getElementById('inp-prof-name').value.trim();
+            appData.profile.subtitle = document.getElementById('inp-prof-subtitle').value.trim();
+            appData.profile.lattesId = document.getElementById('inp-prof-lattesid').value.trim();
+            appData.profile.location = document.getElementById('inp-prof-location').value.trim();
+            appData.profile.email = document.getElementById('inp-prof-email').value.trim();
+            appData.profile.website = document.getElementById('inp-prof-website').value.trim();
+            appData.profile.bio = document.getElementById('inp-prof-bio').value.trim();
+            saveData();
+            renderProfile();
+            closeAllModals();
+        }
+
+        // 2. Banner & Avatar Upload/URL
+        function openBannerModal() {
+            document.getElementById('inp-banner-url').value = appData.theme.bannerType === 'image' ? appData.theme.bannerValue : '';
+            openModal('modal-banner');
+        }
+
+        function saveBannerUrl() {
+            const url = document.getElementById('inp-banner-url').value.trim();
+            if (!url) return;
+            appData.theme.bannerType = 'image';
+            appData.theme.bannerValue = url;
+            applyTheme();
+            saveData();
+            closeAllModals();
+        }
+
+        function openAvatarModal() {
+            document.getElementById('inp-avatar-url').value = appData.profile.avatar.startsWith('data:') ? '' : appData.profile.avatar;
+            openModal('modal-avatar');
+        }
+
+        function saveAvatarUrl() {
+            const url = document.getElementById('inp-avatar-url').value.trim();
+            if (!url) return;
+            appData.profile.avatar = url;
+            renderProfile();
+            saveData();
+            closeAllModals();
+        }
+
+        // Upload de Imagem local com redimensionamento automático para economizar espaço no localStorage
+        function handleImageUpload(event, target) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = target === 'banner' ? 1200 : (target === 'avatar' ? 400 : 800);
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+
+                    if (target === 'banner') {
+                        appData.theme.bannerType = 'image';
+                        appData.theme.bannerValue = compressedDataUrl;
+                        applyTheme();
+                        saveData();
+                        closeAllModals();
+                    } else if (target === 'avatar') {
+                        appData.profile.avatar = compressedDataUrl;
+                        renderProfile();
+                        saveData();
+                        closeAllModals();
+                    } else if (target === 'item-image') {
+                        document.getElementById('field-imagem').value = compressedDataUrl;
+                        showToast('Imagem carregada com sucesso!', 'success');
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 3. Modal Dinâmico para Seções
+        const SECTION_CONFIG = {
+            formacao: {
+                titleAdd: 'Adicionar Formação ou Curso',
+                titleEdit: 'Editar Formação ou Curso',
+                fields: [
+                    { name: 'nivel', label: 'Nível / Tipo', type: 'select', options: ['Graduação', 'Pós-Graduação', 'Ensino Médio / Técnico', 'Curso Livre / Extensão', 'Idiomas', 'Workshop / Oficina'] },
+                    { name: 'curso', label: 'Nome do Curso / Formação *', type: 'text', required: true, placeholder: 'Ex: Bacharelado em Ciência da Computação' },
+                    { name: 'instituicao', label: 'Instituição / Escola / Plataforma *', type: 'text', required: true, placeholder: 'Ex: Universidade de São Paulo (USP)' },
+                    { name: 'inicio', label: 'Ano de Início *', type: 'text', required: true, placeholder: 'Ex: 2023' },
+                    { name: 'fim', label: 'Ano de Conclusão (ou "Atual") *', type: 'text', required: true, placeholder: 'Ex: 2027 ou Atual' },
+                    { name: 'status', label: 'Status / Carga Horária', type: 'text', placeholder: 'Ex: Em andamento ou Concluído (60h)' },
+                    { name: 'descricao', label: 'Descrição / Atividades (Opcional)', type: 'textarea', placeholder: 'Detalhes relevantes, TCC, ênfase...' }
+                ]
+            },
+            projetos: {
+                titleAdd: 'Adicionar Projeto ou Pesquisa',
+                titleEdit: 'Editar Projeto ou Pesquisa',
+                fields: [
+                    { name: 'titulo', label: 'Título do Projeto *', type: 'text', required: true, placeholder: 'Ex: Sistema de Monitoramento Ambiental' },
+                    { name: 'periodo', label: 'Período *', type: 'text', required: true, placeholder: 'Ex: 2025 - Atual' },
+                    { name: 'papel', label: 'Sua Função / Papel', type: 'text', placeholder: 'Ex: Coordenador(a), Pesquisador(a), Desenvolvedor(a)' },
+                    { name: 'tags', label: 'Palavras-chave / Tags (separadas por vírgula)', type: 'text', placeholder: 'Ex: Robótica, Arduino, Sustentabilidade' },
+                    { name: 'descricao', label: 'Resumo do Projeto *', type: 'textarea', required: true, placeholder: 'Explique os objetivos, metodologia e resultados...' },
+                    { name: 'link', label: 'Link Externo (Opcional)', type: 'url', placeholder: 'https://...' }
+                ]
+            },
+            producoes: {
+                titleAdd: 'Adicionar Apresentação ou Produção',
+                titleEdit: 'Editar Apresentação ou Produção',
+                fields: [
+                    { name: 'tipo', label: 'Tipo de Produção', type: 'select', options: ['Apresentação Oral', 'Pôster / Banner', 'Palestra / Minicurso', 'Artigo / Resumo Publicado', 'Feira de Ciências', 'Trabalho Acadêmico', 'Outro'] },
+                    { name: 'titulo', label: 'Título do Trabalho / Apresentação *', type: 'text', required: true, placeholder: 'Ex: Impactos da Inteligência Artificial na Educação' },
+                    { name: 'evento', label: 'Evento / Congresso / Local *', type: 'text', required: true, placeholder: 'Ex: Simpósio Nacional de Tecnologia' },
+                    { name: 'ano', label: 'Ano *', type: 'text', required: true, placeholder: 'Ex: 2025' },
+                    { name: 'link', label: 'Link do Trabalho ou Certificado (Opcional)', type: 'url', placeholder: 'https://...' },
+                    { name: 'imagem', label: 'Foto da Apresentação / Capa (URL ou Upload abaixo)', type: 'image', placeholder: 'https://...' }
+                ]
+            },
+            premios: {
+                titleAdd: 'Adicionar Prêmio ou Conquista',
+                titleEdit: 'Editar Prêmio ou Conquista',
+                fields: [
+                    { name: 'titulo', label: 'Título do Prêmio / Medalha *', type: 'text', required: true, placeholder: 'Ex: Medalha de Ouro na Olimpíada de Matemática' },
+                    { name: 'instituicao', label: 'Entidade Promotora *', type: 'text', required: true, placeholder: 'Ex: OBMEP / IMPA' },
+                    { name: 'ano', label: 'Ano *', type: 'text', required: true, placeholder: 'Ex: 2025' },
+                    { name: 'descricao', label: 'Detalhes (Opcional)', type: 'textarea', placeholder: 'Breve contexto sobre a conquista...' }
+                ]
+            },
+            galeria: {
+                titleAdd: 'Adicionar Item à Galeria Visual',
+                titleEdit: 'Editar Item da Galeria',
+                fields: [
+                    { name: 'titulo', label: 'Título da Imagem *', type: 'text', required: true, placeholder: 'Ex: Certificado de Apresentação' },
+                    { name: 'imagem', label: 'Imagem (Cole a URL ou faça Upload) *', type: 'image', required: true, placeholder: 'https://...' },
+                    { name: 'legenda', label: 'Legenda / Descrição', type: 'textarea', placeholder: 'Descreva o que esta imagem representa...' }
+                ]
+            }
+        };
+
+        function openItemModal(section, itemId = null) {
+            const config = SECTION_CONFIG[section];
+            document.getElementById('item-section').value = section;
+            document.getElementById('item-id').value = itemId || '';
+            document.getElementById('modal-item-title').textContent = itemId ? config.titleEdit : config.titleAdd;
+
+            const existingItem = itemId ? appData[section].find(i => i.id === itemId) : {};
+            const fieldsContainer = document.getElementById('dynamic-item-fields');
+
+            fieldsContainer.innerHTML = config.fields.map(f => {
+                const val = existingItem ? (existingItem[f.name] || '') : '';
+                if (f.type === 'select') {
+                    return `
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">${f.label}</label>
+                            <select id="field-${f.name}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-accent focus:outline-none text-sm">
+                                ${f.options.map(opt => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                            </select>
+                        </div>
+                    `;
+                } else if (f.type === 'textarea') {
+                    return `
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">${f.label}</label>
+                            <textarea id="field-${f.name}" rows="3" ${f.required ? 'required' : ''} placeholder="${f.placeholder || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-accent focus:outline-none text-sm">${escapeHTML(val)}</textarea>
+                        </div>
+                    `;
+                } else if (f.type === 'image') {
+                    return `
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">${f.label}</label>
+                            <input type="text" id="field-${f.name}" value="${escapeAttr(val)}" ${f.required ? 'required' : ''} placeholder="${f.placeholder || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-accent focus:outline-none text-sm mb-2">
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'item-image')" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">${f.label}</label>
+                            <input type="${f.type}" id="field-${f.name}" value="${escapeAttr(val)}" ${f.required ? 'required' : ''} placeholder="${f.placeholder || ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-accent focus:outline-none text-sm">
+                        </div>
+                    `;
+                }
+            }).join('');
+
+            openModal('modal-item');
+        }
+
+        function saveItem(e) {
+            e.preventDefault();
+            const section = document.getElementById('item-section').value;
+            const itemId = document.getElementById('item-id').value;
+            const config = SECTION_CONFIG[section];
+
+            const newItemData = {
+                id: itemId || 'id_' + Date.now()
+            };
+
+            config.fields.forEach(f => {
+                const el = document.getElementById(`field-${f.name}`);
+                if (el) newItemData[f.name] = el.value.trim();
+            });
+
+            if (itemId) {
+                const idx = appData[section].findIndex(i => i.id === itemId);
+                if (idx !== -1) appData[section][idx] = newItemData;
+            } else {
+                appData[section].unshift(newItemData); // Adiciona no topo
+            }
+
+            saveData();
+            renderAll();
+            closeAllModals();
+        }
+
+        function deleteItem(section, id) {
+            appData[section] = appData[section].filter(item => item.id !== id);
+            saveData();
+            renderAll();
+            showToast('Item removido.', 'info');
+        }
+
+        // Lightbox da Galeria
+        function openLightbox(src, title, desc) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-title').textContent = title || '';
+            document.getElementById('lightbox-desc').textContent = desc || '';
+            openModal('modal-lightbox');
+        }
+
+        // =====================================================================
+        // BACKUP JSON, RESTAURAR, LIMPAR E EXPORTAR (PDF / HTML)
+        // =====================================================================
+        function exportJSON() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeName = (appData.profile.name || 'curriculo').toLowerCase().replace(/[^a-z0-9]/g, '_');
+            a.href = url;
+            a.download = `lattes_${safeName}_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON baixado com sucesso!', 'success');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported && imported.profile) {
+                        appData = { ...DEFAULT_DATA, ...imported };
+                        saveData(false);
+                        applyTheme();
+                        renderAll();
+                        showToast('Currículo importado com sucesso!', 'success');
+                    } else {
+                        showToast('Arquivo JSON inválido.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Erro ao ler o arquivo JSON.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function openConfirmModal(action) {
+            const title = document.getElementById('confirm-title');
+            const desc = document.getElementById('confirm-desc');
+            const btn = document.getElementById('confirm-action-btn');
+
+            if (action === 'restaurar') {
+                title.textContent = 'Restaurar dados de exemplo?';
+                desc.textContent = 'Isso substituirá seu currículo atual pelos dados fictícios de demonstração.';
+                btn.onclick = () => {
+                    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                    saveData(false);
+                    applyTheme();
+                    renderAll();
+                    closeAllModals();
+                    showToast('Exemplo restaurado!', 'info');
+                };
+            } else if (action === 'limpar') {
+                title.textContent = 'Limpar todo o currículo?';
+                desc.textContent = 'Todos os seus cursos, projetos e informações serão apagados do navegador.';
+                btn.onclick = () => {
+                    appData = {
+                        theme: appData.theme,
+                        profile: {
+                            name: 'Seu Nome',
+                            subtitle: 'Seu Título ou Área de Atuação',
+                            lattesId: 'Currículo Pessoal',
+                            location: '',
+                            email: '',
+                            website: '',
+                            avatar: 'https://placehold.co/300x300/4f46e5/ffffff?text=Foto',
+                            bio: ''
+                        },
+                        formacao: [],
+                        projetos: [],
+                        producoes: [],
+                        premios: [],
+                        galeria: []
+                    };
+                    saveData(false);
+                    renderAll();
+                    closeAllModals();
+                    showToast('Currículo limpo com sucesso.', 'info');
+                };
+            }
+            openModal('modal-confirm');
+        }
+
+        function printResume() {
+            // Garante que todas as seções estejam abertas antes de imprimir
+            ['formacao', 'projetos', 'producoes', 'premios', 'galeria'].forEach(sec => {
+                document.getElementById(`content-${sec}`).classList.remove('hidden');
+            });
+            window.print();
+        }
+
+        function exportStandaloneHTML() {
+            // Clona o documento atual, injeta os dados atuais como padrão e remove elementos de edição
+            const cloneDoc = document.documentElement.cloneNode(true);
+            
+            // Remove elementos no-print e edit-only no arquivo exportado
+            cloneDoc.querySelectorAll('.no-print, .edit-only').forEach(el => el.remove());
+            
+            // Garante que todas as seções estejam expandidas
+            cloneDoc.querySelectorAll('.section-content').forEach(el => el.classList.remove('hidden'));
+
+            const htmlContent = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeName = (appData.profile.name || 'curriculo').toLowerCase().replace(/[^a-z0-9]/g, '_');
+            a.href = url;
+            a.download = `curriculo_${safeName}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Arquivo HTML offline gerado!', 'success');
+        }
+
+        // =====================================================================
+        // UTILITÁRIOS (SEGURANÇA XSS E NOTIFICAÇÕES)
+        // =====================================================================
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function escapeAttr(str) {
+            if (!str) return '';
+            return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-slate-900 text-white border-emerald-500',
+                error: 'bg-rose-600 text-white border-rose-800',
+                info: 'bg-slate-800 text-white border-slate-600'
+            };
+            const icons = {
+                success: 'ph-check-circle text-emerald-400',
+                error: 'ph-warning-circle text-white',
+                info: 'ph-info text-sky-400'
+            };
+
+            toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs sm:text-sm font-medium transition-all transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="ph-fill ${icons[type] || icons.info} text-lg"></i><span>${escapeHTML(message)}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
